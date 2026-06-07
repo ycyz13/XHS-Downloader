@@ -3,6 +3,7 @@ from .manager import Manager
 from .model import (
     ExtractData,
     ExtractParams,
+    XHSSignVO,
 )
 from .recorder import DataRecorder
 from .recorder import IDRecorder

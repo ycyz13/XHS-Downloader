@@ -9,8 +9,13 @@ class ExtractParams(BaseModel):
     proxy: str = None
     skip: bool = False
 
-
 class ExtractData(BaseModel):
     message: str
     params: ExtractParams
     data: dict | None
+
+class XHSSignVO(BaseModel):
+    cookies: dict[str, str]
+    uri: str
+    params: dict[str, str] | None = None,
+

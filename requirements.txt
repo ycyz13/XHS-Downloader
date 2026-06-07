@@ -26,3 +26,5 @@ uvicorn==0.48.0
     # via xhs-downloader (pyproject.toml)
 websockets==16.0
     # via xhs-downloader (pyproject.toml)
+pycryptodome>=3.23.0
+    # via xhs-downloader (pyproject.toml)

@@ -1,4 +1,4 @@
-from xhshow import Xhshow
+from ..xhshow import Xhshow
 from typing import TYPE_CHECKING
 from ..module import retry, sleep_time
 from httpx import get

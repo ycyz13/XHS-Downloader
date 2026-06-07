@@ -43,6 +43,7 @@ from ..module import (
     DataRecorder,
     ExtractData,
     ExtractParams,
+    XHSSignVO,
     IDRecorder,
     Manager,
     MapRecorder,
@@ -60,6 +61,7 @@ from .image import Image
 from .request import Html
 from .video import Video
 from rich import print
+from ..xhshow import Xhshow
 
 __all__ = ["XHS"]
 
@@ -754,6 +756,21 @@ class XHS:
                 else:
                     msg = _("获取小红书作品数据失败")
             return ExtractData(message=msg, params=extract, data=data)
+
+        @server.post(
+            "/xhs/sign",
+            summary=_("生成签名"),
+            description=_("web访问时的签名信息"),
+            tags=["API"],
+        )
+        async def sign(signvo: XHSSignVO):
+            client = Xhshow()
+            headers = client.sign_headers_get(
+                uri=signvo.uri,
+                cookies=signvo.cookies,
+                params=signvo.params,
+            )
+            return headers
 
     async def run_mcp_server(
         self,
