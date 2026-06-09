@@ -7,7 +7,7 @@ __all__ = ["Explore"]
 
 
 class Explore:
-    time_format = "%Y-%m-%d_%H:%M:%S"
+    time_format = "%Y-%m-%d"
 
     def run(self, data: Namespace) -> dict:
         return self.__extract_data(data)
